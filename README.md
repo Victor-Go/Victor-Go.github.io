@@ -124,6 +124,10 @@ A lookup cannot be fully private: the hash or derived addresses go to the third-
 
 `/hash/` hashes typed text (UTF-8) or a chosen file (up to 200 MB) entirely in the browser, with the same strict no-network CSP as `/btc/`. Algorithms: MD5, SHA-1, SHA-224/256/384/512, SHA-512/256, SHA3-224/256/384/512, Keccak-256, RIPEMD-160, BLAKE2b, BLAKE2s and BLAKE3 (all from `@noble/hashes`). MD5 and SHA-1 are broken for security purposes; use them only for integrity checks or legacy comparison.
 
+## 🎲 /random Random Generator
+
+`/random/` generates random values entirely in the browser with `crypto.getRandomValues`, with the same strict no-network CSP as `/btc/`: random bytes of 64–512 bits (or any multiple of 8 up to 8192) as hex, Base64, Base64URL, Base32 or Base58; UUID v4; and passwords from selectable character sets (drawn without modulo bias). Up to 100 at a time. Nothing is stored; results are cleared by the same triggers as `/hash/`.
+
 ## 📄 /pdf PDF Tools
 
 `/pdf/` works on PDF files entirely in the browser; files are never uploaded. Its CSP is the `/hash/` one except `connect-src 'self'`, which lets pdf.js load its CMaps (CJK text), standard fonts, JPEG 2000 decoder and ICC profile from `public/pdf/pdfjs/` (copied from `node_modules/pdfjs-dist`; refresh them when upgrading `pdfjs-dist`). The first tool converts a PDF to PNG or JPG images (1×–3× resolution, optional page range, password-protected PDFs supported; drop a file anywhere on the page, as in /cipher). One image downloads directly; several are bundled into a stored (uncompressed) `.zip` built in the page. PDFs exported from the main page's Print PDF embed their fonts (Playfair Display, Lora, Merriweather, Inter, Outfit, Roboto, Open Sans, Fira Code, JetBrains Mono, Source Code Pro, KaTeX, CJK), so they render as printed.

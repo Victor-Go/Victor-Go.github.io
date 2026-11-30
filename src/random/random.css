@@ -1,0 +1,31 @@
+.r-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: flex-end;
+}
+
+.r-controls .c-field {
+  flex: 1 1 180px;
+}
+
+.r-controls .c-field.r-narrow {
+  flex: 0 1 160px;
+}
+
+.r-input {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-surface);
+  color: var(--c-fg);
+  font: inherit;
+  font-size: 16px;
+}
+
+.r-set {
+  margin-right: 16px;
+}

@@ -14,6 +14,7 @@ import {
 import { isBundle, packBundle, unpackBundle, type BundleEntry } from "../crypto/bundle";
 import { workerKdf } from "../workers/kdfClient";
 import { downloadBlob } from "../output";
+import { formatBytes } from "../formatBytes";
 import { ACTIVITY_EVENT } from "../wipe";
 import { useFileDrop } from "../useFileDrop";
 import { moveItem } from "../reorder";
@@ -37,18 +38,6 @@ export function FileCrypto({ m }: { m: Messages }) {
       <Tabs label={m.moduleFile} tabs={tabs} active={tab} onChange={(t) => setTab(t as Tab)} />
     </section>
   );
-}
-
-function formatBytes(n: number): string {
-  if (n < 1024) return `${n} B`;
-  const units = ["KB", "MB", "GB"];
-  let v = n / 1024;
-  let i = 0;
-  while (v >= 1024 && i < units.length - 1) {
-    v /= 1024;
-    i++;
-  }
-  return `${v.toFixed(v < 10 ? 2 : 1)} ${units[i]}`;
 }
 
 /** Shared state machine of both tabs: busy flag, progress, error, abort on unmount. */
@@ -95,7 +84,7 @@ function LargeFileNote({ m, size }: { m: Messages; size: number }) {
   );
 }
 
-function FilePicker({ m, files, onPick, multiple }: { m: Messages; files: File[]; onPick: (f: File[]) => void; multiple?: boolean }) {
+export function FilePicker({ m, files, onPick, multiple }: { m: Messages; files: File[]; onPick: (f: File[]) => void; multiple?: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   const total = files.reduce((n, f) => n + f.size, 0);
   const [drag, setDrag] = useState<number | null>(null);

@@ -1,0 +1,105 @@
+/* Roomier than the shared tool pages: this page has several steps in a row. */
+.p-pane {
+  padding: 8px 4px 4px;
+}
+
+.p-pane .c-intro {
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+
+.p-pane .c-hint {
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+.p-block {
+  margin: 0 0 20px;
+}
+
+.p-block .c-switch {
+  margin: 0;
+  min-height: 32px;
+}
+
+.p-block > .c-field:last-child {
+  margin-bottom: 0;
+}
+
+.p-dropzone {
+  margin: 0 0 20px;
+  padding: 16px;
+  border: 1.5px dashed var(--c-border);
+  border-radius: 12px;
+}
+
+.p-dropzone .c-field {
+  margin: 0;
+}
+
+.p-dropzone .c-file-list {
+  margin-top: 12px;
+}
+
+.p-dropzone .c-file-item {
+  padding: 6px 0;
+}
+
+.p-level label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.p-level .c-select {
+  width: 100%;
+  max-width: 420px;
+  min-height: 42px;
+}
+
+.p-pane .c-warn {
+  margin: 12px 0 0;
+  line-height: 1.55;
+}
+
+.p-go {
+  width: 100%;
+  min-height: 46px;
+  margin: 4px 0 16px;
+}
+
+.p-result {
+  margin-top: 4px;
+  padding: 16px;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+}
+
+.p-result .c-actions {
+  margin-top: 4px;
+}
+
+.p-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.p-entry:last-child {
+  border-bottom: 0;
+}
+
+.p-entry-name {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 641px) {
+  .p-go {
+    width: auto;
+    min-width: 200px;
+  }
+}

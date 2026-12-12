@@ -14,11 +14,11 @@ const cipherDevWithoutCsp = (): Plugin => ({
   },
 })
 
-// GitHub Pages already redirects /cipher, /btc, /scan, /trace, /hash, /pdf and /random to their trailing-slash form; mirror that for dev and preview servers.
+// GitHub Pages already redirects /cipher, /btc, /scan, /trace, /hash, /pdf, /random and /pack to their trailing-slash form; mirror that for dev and preview servers.
 const cipherTrailingSlash = (): Plugin => {
   const redirect = (req: { url?: string }, res: { statusCode: number; setHeader(k: string, v: string): void; end(): void }, next: () => void) => {
     const [path, query = ''] = (req.url ?? '').split('?')
-    if (['/cipher', '/btc', '/scan', '/trace', '/hash', '/pdf', '/random'].includes(path)) {
+    if (['/cipher', '/btc', '/scan', '/trace', '/hash', '/pdf', '/random', '/pack'].includes(path)) {
       res.statusCode = 301
       res.setHeader('Location', path + '/' + (query ? '?' + query : ''))
       res.end()
@@ -91,6 +91,7 @@ export default defineConfig({
         hash: fileURLToPath(new URL('./hash/index.html', import.meta.url)),
         pdf: fileURLToPath(new URL('./pdf/index.html', import.meta.url)),
         random: fileURLToPath(new URL('./random/index.html', import.meta.url)),
+        pack: fileURLToPath(new URL('./pack/index.html', import.meta.url)),
       },
     },
   },

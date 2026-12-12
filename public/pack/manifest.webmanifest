@@ -1,0 +1,12 @@
+{
+  "name": "Pack and Encrypt",
+  "short_name": "Pack and Encrypt",
+  "description": "Compress files into a password-protected zip (AES-256) locally. Nothing is stored or uploaded.",
+  "start_url": "/pack/",
+  "scope": "/pack/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "icons": [{ "src": "/pack/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

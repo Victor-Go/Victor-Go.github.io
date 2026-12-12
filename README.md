@@ -128,6 +128,10 @@ A lookup cannot be fully private: the hash or derived addresses go to the third-
 
 `/random/` generates random values entirely in the browser with `crypto.getRandomValues`, with the same strict no-network CSP as `/btc/`: random bytes of 64–512 bits (or any multiple of 8 up to 8192) as hex, Base64, Base64URL, Base32 or Base58; UUID v4; and passwords from selectable character sets (drawn without modulo bias). Up to 100 at a time. Nothing is stored; results are cleared by the same triggers as `/hash/`.
 
+## 🗜️ /pack Pack and Encrypt
+
+`/pack/` compresses files into a zip, optionally with AES-256 encryption (WinZip AES, AE-2), entirely in the browser, with the same strict no-network CSP as `/btc/`. An encrypted zip opens with the password in 7-Zip, WinZip and Keka (not in the Windows Explorer or the macOS Finder); without encryption the result is an ordinary zip any system opens. Files can be chosen, dropped or pasted, and the list shows what will be packed. Compression level: store only, fast, normal or maximum (deflate through `fflate`); a file that does not get smaller is stored. The unpack tab opens AES-encrypted zips and plain zips made by Windows or macOS (folders and `__MACOSX` copies are skipped; names in GBK are read) and offers the files one by one, never as another archive. File names are not encrypted (a limit of the zip format); rar cannot be created. Up to 512 MB per run, because everything is handled in memory.
+
 ## 📄 /pdf PDF Tools
 
 `/pdf/` works on PDF files entirely in the browser; files are never uploaded. Its CSP is the `/hash/` one except `connect-src 'self'`, which lets pdf.js load its CMaps (CJK text), standard fonts, JPEG 2000 decoder and ICC profile from `public/pdf/pdfjs/` (copied from `node_modules/pdfjs-dist`; refresh them when upgrading `pdfjs-dist`). The first tool converts a PDF to PNG or JPG images (1×–3× resolution, optional page range, password-protected PDFs supported; drop a file anywhere on the page, as in /cipher). One image downloads directly; several are bundled into a stored (uncompressed) `.zip` built in the page. PDFs exported from the main page's Print PDF embed their fonts (Playfair Display, Lora, Merriweather, Inter, Outfit, Roboto, Open Sans, Fira Code, JetBrains Mono, Source Code Pro, KaTeX, CJK), so they render as printed.
@@ -140,6 +144,8 @@ A lookup cannot be fully private: the hash or derived addresses go to the third-
 | `@noble/hashes` | 2.4.0 | MIT |
 | `pdfjs-dist` (/pdf rendering) | 5.4.149 | Apache-2.0 |
 | `@scure/bip39` | 2.4.0 | MIT |
+| `@noble/ciphers` (/pack AES) | 2.4.0 | MIT |
+| `fflate` (/pack deflate) | 0.8.4 | MIT |
 | `dompurify` (main site Markdown sanitizing) | 3.4.17 | MPL-2.0 OR Apache-2.0 (dual; used under Apache-2.0, compatible with MIT) |
 
 `@noble/post-quantum` ships X-Wing as `ml_kem768_x25519`; the crypto layer is validated against the official X-Wing test vectors.

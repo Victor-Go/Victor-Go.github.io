@@ -20,12 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
 
       - name: Install dependencies
@@ -48,7 +48,7 @@ jobs:
       # /chat comes from its own repository, Victor-Go/chat-front (main): built here with this repository's chat variables and added as dist/chat.
       # A push to chat-front starts this workflow by itself (its CI dispatches it), so the page follows that repository.
       - name: Check out the chat
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Victor-Go/chat-front
           ref: main
@@ -74,7 +74,7 @@ jobs:
           VITE_CHAT_FILES_ORIGIN: ${{ vars.CHAT_FILES_ORIGIN }}
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './dist'
 
@@ -87,12 +87,12 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       # Pages has been seen publishing some files as 0 bytes although the artifact holds them in full.
       # Compare every published file with the live copy and fail the run when one differs.
       - name: Download the published files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: github-pages
           path: published
